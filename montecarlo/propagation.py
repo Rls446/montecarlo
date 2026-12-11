@@ -1,19 +1,23 @@
-# The pseudocode:
-#For every input specififcation:
-    #if constant: then generate N copies og the value
-    #if normal: then N normally distributed values
-    #if possion: then n possion distributed values
-     #and if empirical, then just random values from the data
-    # and if uniform then N values equally likely between low and high
-    #store it
-#apply it
-#and return the reulting values
-
+#i use the extension AutoDoc, so when i press i cmd, shift + 2 it creates a temmplate with args, raises and returns, and then i fill in the template myself.
 import numpy as np
 from collections.abc import Callable, Sequence
 
 def propagate(rng: np.random.Generator, inputs: Sequence[tuple], function:Callable, n_samples:int) -> np.ndarray:
-    #the propagate will return a numpy array containing the propagated output values
+    """it draws random inputs and runs through a function and returns the results
+
+    Args:
+        rng (np.random.Generator): random number genereator
+        inputs (Sequence[tuple]): one tuple per input, and in the same order as the arugments of the function
+        function (Callable): takes one input and returns an array
+        n_samples (int): number of random draws (positive)
+
+    Raises:
+        ValueError: if n_smaples isnt positive
+        ValueError: if i didnt type the function right (or misspelled)
+
+    Returns:
+        np.ndarray: the output for every draw
+    """    
 
     if n_samples <=0: #checking if there even is any samples
         raise ValueError("Oh no, n_samples must be positive sooo you must have made a mistake somewhere")
