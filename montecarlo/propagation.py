@@ -41,7 +41,8 @@ def propagate(rng: np.random.Generator, inputs: Sequence[tuple], function:Callab
         elif distribution == "empirical":
             observations = specification[1]
             samples=rng.choice(observations, n_samples, replace=True)
-        elif distribution =="emperical":
+            
+        elif distribution =="uniform":
             low=specification[1]
             high=specification[2]
             samples =rng.uniform(low,high,n_samples)
