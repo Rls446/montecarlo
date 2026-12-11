@@ -16,7 +16,7 @@ def propagate(rng: np.random.Generator, inputs: Sequence[tuple], function:Callab
 
     if n_samples <=0: #checking if there even is any samples
         raise ValueError("Oh no, n_samples must be positive sooo you must have made a mistake somewhere")
-    samples_inputs= []
+    sampled_inputs = []
 
     #going thorugh all the specifications
     for specification in inputs:
