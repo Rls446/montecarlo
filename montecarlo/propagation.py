@@ -4,6 +4,7 @@
     #if normal: then N normally distributed values
     #if possion: then n possion distributed values
      #and if empirical, then just random values from the data
+    # and if uniform then N values equally likely between low and high
     #store it
 #apply it
 #and return the reulting values
@@ -40,6 +41,10 @@ def propagate(rng: np.random.Generator, inputs: Sequence[tuple], function:Callab
         elif distribution == "empirical":
             observations = specification[1]
             samples=rng.choice(observations, n_samples, replace=True)
+        elif distribution =="emperical":
+            low=specification[1]
+            high=specification[2]
+            samples =rng.uniform(low,high,n_samples)
         else:
             raise ValueError("It is not a distribution that i have programmed")
 
