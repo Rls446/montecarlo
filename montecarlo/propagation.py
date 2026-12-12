@@ -12,7 +12,7 @@ def propagate(rng: np.random.Generator, inputs: Sequence[tuple], function:Callab
         n_samples (int): number of random draws (positive)
 
     Raises:
-        ValueError: if n_smaples isnt positive
+        ValueError: if samples isnt positive
         ValueError: if i didnt type the function right (or misspelled)
 
     Returns:
